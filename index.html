@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="tr" data-lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sümeyye Nur Esin: kuantum yazılımı ve bilgisayarlı görü</title>
+<meta name="description" content="Sümeyye Nur Esin: Sakarya Uygulamalı Bilimler Üniversitesi Bilgisayar Mühendisliği. Kuantum yazılımı, bilgisayarlı görü ve veri bilimi projeleri.">
+<meta property="og:title" content="Sümeyye Nur Esin">
+<meta property="og:description" content="Kuantum yazılımı, bilgisayarlı görü ve veri bilimi projeleri.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://madonnarossa.me/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23161A2E'/%3E%3Cpath d='M4 16h6M22 16h6' stroke='%23B9C0D2' stroke-width='2'/%3E%3Crect x='10' y='9' width='12' height='14' fill='%23B3123A'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Literata";font-style:normal;font-display:swap;font-weight:200 900;src:url(fonts/literata-latin-opsz-normal.woff2) format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Literata";font-style:normal;font-display:swap;font-weight:200 900;src:url(fonts/literata-latin-ext-opsz-normal.woff2) format("woff2-variations");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Literata";font-style:italic;font-display:swap;font-weight:200 900;src:url(fonts/literata-latin-opsz-italic.woff2) format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Literata";font-style:italic;font-display:swap;font-weight:200 900;src:url(fonts/literata-latin-ext-opsz-italic.woff2) format("woff2-variations");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+:root{
+  --paper:#F3F5F9;
+  --sheet:#FFFFFF;
+  --ink:#161A2E;
+  --muted:#535A75;
+  --wire:#B9C0D2;
+  --rossa:#B3123A;
+  --rossa-soft:#F6E3E8;
+  --measure:40rem;
+  --serif:"Literata", "Iowan Old Style", Georgia, serif;
+  --code:ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:1.0625rem;line-height:1.62;font-optical-sizing:auto}
+[data-lang="tr"] .en,[data-lang="en"] .tr{display:none !important}
+a{color:inherit;text-decoration-color:var(--rossa);text-decoration-thickness:1px;text-underline-offset:.18em}
+a:hover{color:var(--rossa)}
+:focus-visible{outline:2px solid var(--rossa);outline-offset:3px;border-radius:2px}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.5rem}
+
+/* ket notation |…⟩ drawn with CSS so it matches the type */
+.ket{font-style:italic;white-space:nowrap}
+.ket::before{content:"|";font-style:normal;margin-right:.08em}
+.ket::after{content:"";display:inline-block;width:.32em;height:1em;vertical-align:-.16em;margin-left:.06em;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 32'%3E%3Cpath d='M1.5 1 L8.5 16 L1.5 31' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 32'%3E%3Cpath d='M1.5 1 L8.5 16 L1.5 31' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+
+/* top bar */
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.25rem 0}
+.top nav{display:flex;gap:1.25rem;flex-wrap:wrap;font-size:.95rem}
+.top nav a{text-decoration:none}
+.top nav a:hover{text-decoration:underline}
+.lang{font:inherit;font-size:.9rem;background:none;border:1px solid var(--wire);color:var(--ink);padding:.2rem .6rem;border-radius:3px;cursor:pointer}
+.lang:hover{border-color:var(--ink)}
+
+/* hero */
+.hero{padding:3.5rem 0 1rem}
+.hero h1{font-size:clamp(2.6rem,7vw,5.25rem);line-height:1.02;font-weight:560;letter-spacing:-.02em;margin:0;font-variation-settings:"opsz" 72}
+.hero .lede{max-width:var(--measure);font-size:1.25rem;line-height:1.5;color:var(--muted);margin:1.25rem 0 0}
+.hero .lede strong{color:var(--ink);font-weight:560}
+
+/* the circuit: an index of every project, grouped by wire */
+.circuit-wrap{margin:3rem 0 1rem}
+.circuit-caption{font-size:.95rem;color:var(--muted);margin:0 0 1rem;max-width:var(--measure)}
+.circuit{--cols:6;display:grid;grid-template-columns:8.5rem repeat(var(--cols),minmax(0,1fr));grid-template-rows:repeat(3,4.75rem);column-gap:1rem;align-items:center;position:relative}
+.wire{grid-column:1 / -1;grid-row:var(--w);display:flex;align-items:center;height:100%;position:relative;pointer-events:none}
+.wire::after{content:"";position:absolute;left:8.5rem;right:0;top:50%;height:1.5px;background:var(--wire);transform-origin:left center}
+.wire .ket{font-size:1.2rem;color:var(--ink);background:var(--paper);position:relative;z-index:1;padding-right:.5rem}
+.gate{grid-row:var(--w);grid-column:calc(var(--s) + 1);position:relative;z-index:2;justify-self:stretch;
+  display:flex;align-items:center;justify-content:center;text-align:center;min-height:3.1rem;padding:.4rem .6rem;
+  background:var(--sheet);border:1.5px solid var(--ink);border-radius:2px;text-decoration:none;font-size:.92rem;line-height:1.2;transition:background-color .15s,color .15s}
+.gate:hover{background:var(--rossa-soft);color:var(--ink)}
+.gate.wide{grid-column:calc(var(--s) + 1) / span 2}
+.gate.lead{background:var(--rossa);border-color:var(--rossa);color:#fff;font-weight:560}
+.gate.lead:hover{background:#8f0d2d;color:#fff}
+
+@media (prefers-reduced-motion:no-preference){
+  .wire::after{animation:draw .9s cubic-bezier(.6,0,.2,1) both;animation-delay:calc(var(--w) * 90ms)}
+  .gate{animation:appear .35s ease-out both;animation-delay:calc(500ms + var(--s) * 110ms)}
+  @keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  @keyframes appear{from{opacity:0}to{opacity:1}}
+}
+
+/* sections */
+section{padding:4.5rem 0 1rem}
+.sec-head{display:flex;align-items:baseline;gap:1rem;border-bottom:1.5px solid var(--wire);padding-bottom:.75rem;margin-bottom:.5rem}
+.sec-head h2{margin:0;font-size:1.9rem;font-weight:560;letter-spacing:-.01em;line-height:1.2}
+.sec-head .ket{color:var(--muted);font-size:1.05rem}
+
+/* featured project */
+.feature{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:3rem;padding-top:2rem}
+.feature h3{font-size:clamp(2rem,4.2vw,3rem);line-height:1.08;margin:0 0 .75rem;font-weight:600;letter-spacing:-.015em}
+.feature h3 a{text-decoration:none}
+.feature p{max-width:var(--measure);margin:0 0 1rem}
+.feature .status{color:var(--muted);font-size:.95rem}
+.links{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin:1.25rem 0 0;padding:0;list-style:none;font-size:.97rem}
+pre{font-family:var(--code);font-size:.82rem;line-height:1.6;background:var(--ink);color:#E6E8F0;padding:1rem 1.15rem;border-radius:3px;overflow-x:auto;margin:1.5rem 0 0}
+pre .c{color:#9AA2BC}
+
+.bench{align-self:start;background:var(--sheet);border:1.5px solid var(--wire);border-radius:3px;padding:1.5rem}
+.bench h4{margin:0 0 .3rem;font-size:1.1rem;font-weight:560}
+.bench .note{margin:0 0 1.25rem;color:var(--muted);font-size:.9rem;line-height:1.45}
+.bench dl{margin:0}
+.bench dt{font-size:.95rem;margin:1rem 0 .4rem}
+.bench dt:first-child{margin-top:0}
+.bench dd{margin:0;display:grid;grid-template-columns:7.2rem 1fr 3.6rem;align-items:center;gap:.6rem;font-size:.85rem;color:var(--muted);margin-bottom:.3rem}
+.bar{height:.7rem;background:var(--paper);border-radius:1px;overflow:hidden}
+.bar i{display:block;height:100%;width:var(--v);background:var(--wire)}
+.bar.qb i{background:var(--rossa)}
+.bench dd b{font-weight:560;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+
+/* project rows */
+.projects{list-style:none;margin:0;padding:0}
+.project{display:grid;grid-template-columns:5rem minmax(0,1fr) minmax(0,15rem);gap:1.5rem;padding:1.6rem 0;border-bottom:1px solid #DDE1EA;scroll-margin-top:1.5rem}
+.project:target{background:linear-gradient(90deg,var(--rossa-soft),transparent 70%)}
+.project .year{color:var(--muted);font-size:.95rem;padding-top:.2rem;font-variant-numeric:oldstyle-nums}
+.project h3{margin:0 0 .35rem;font-size:1.3rem;font-weight:560;line-height:1.3}
+.project h3 a{text-decoration:none}
+.project h3 a:hover{text-decoration:underline}
+.project p{margin:0;max-width:var(--measure)}
+.project .tech{color:var(--muted);font-size:.9rem;padding-top:.25rem;line-height:1.5}
+
+/* publications */
+.pubs{list-style:none;margin:0;padding:1.5rem 0 0;max-width:46rem}
+.pubs li{margin:0 0 1.5rem;padding-left:1.25rem;border-left:3px solid var(--rossa)}
+.pubs .title{font-style:italic}
+.pubs .meta{color:var(--muted);font-size:.95rem}
+
+footer{margin-top:5rem;padding:2.5rem 0 3rem;background:var(--ink);color:#E6E8F0}
+footer h2{font-size:1.6rem;font-weight:560;margin:0 0 .5rem}
+footer p{max-width:var(--measure);color:#B6BCD0;margin:0 0 1.25rem}
+footer .links a{color:#fff;text-decoration-color:#E2788F}
+footer .links a:hover{color:#F2A9B9}
+footer small{display:block;margin-top:2.5rem;color:#8790AC;font-size:.85rem}
+
+@media (max-width:860px){
+  .feature{grid-template-columns:minmax(0,1fr);gap:2rem}
+  .project{grid-template-columns:minmax(0,1fr);gap:.35rem}
+  .project .year{padding:0}
+}
+/* on narrow screens the circuit turns 90°: wires run top to bottom */
+@media (max-width:720px){
+  .hero{padding-top:2rem}
+  .circuit{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:2.5rem repeat(var(--cols),auto);column-gap:.6rem;row-gap:.9rem;align-items:stretch}
+  .wire{grid-row:1 / -1;grid-column:var(--w);flex-direction:column;align-items:center;justify-content:flex-start}
+  .wire::after{left:50%;right:auto;top:2.5rem;bottom:0;width:1.5px;height:auto;transform-origin:center top}
+  .wire .ket{font-size:1rem;padding:0 .25rem;line-height:2.5rem}
+  .gate{grid-column:var(--w);grid-row:calc(var(--s) + 1);font-size:.82rem;min-height:2.9rem;padding:.4rem .35rem;hyphens:auto}
+  .gate.wide{grid-column:var(--w);grid-row:calc(var(--s) + 1) / span 2}
+  @media (prefers-reduced-motion:no-preference){
+    @keyframes draw{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+  }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <nav aria-label="Bölümler">
+      <a href="#kuantum"><span class="tr">Kuantum</span><span class="en">Quantum</span></a>
+      <a href="#goru"><span class="tr">Görü</span><span class="en">Vision</span></a>
+      <a href="#veri"><span class="tr">Veri ve web</span><span class="en">Data and web</span></a>
+      <a href="#yayinlar"><span class="tr">Yayınlar</span><span class="en">Publications</span></a>
+      <a href="#iletisim"><span class="tr">İletişim</span><span class="en">Contact</span></a>
+    </nav>
+    <button class="lang" type="button" id="lang-toggle" aria-label="Switch language"><span class="tr">English</span><span class="en">Türkçe</span></button>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>Sümeyye Nur Esin</h1>
+      <p class="lede tr">Sakarya Uygulamalı Bilimler Üniversitesi’nde <strong>Bilgisayar Mühendisliği</strong> okuyorum. Kuantum yazılımı, bilgisayarlı görü ve veri bilimi üzerine çalışıyor, yaptıklarımı açık kaynak olarak paylaşıyorum.</p>
+      <p class="lede en">I study <strong>Computer Engineering</strong> at Sakarya University of Applied Sciences. I work on quantum software, computer vision and data science, and publish my work as open source.</p>
+
+      <div class="circuit-wrap">
+        <p class="circuit-caption tr">Projelerim, alanlarına göre üç kübit hattında. Bir kapıya tıklayınca projeye gidersin.</p>
+        <p class="circuit-caption en">My projects, on three qubit wires by field. Select a gate to jump to the project.</p>
+        <div class="circuit" role="navigation" aria-label="Proje dizini">
+          <div class="wire" style="--w:1"><span class="ket">kuantum</span></div>
+          <div class="wire" style="--w:2"><span class="ket"><span class="tr">görü</span><span class="en">vision</span></span></div>
+          <div class="wire" style="--w:3"><span class="ket"><span class="tr">veri</span><span class="en">data</span></span></div>
+
+          <a class="gate lead wide" style="--w:1;--s:1" href="#quantum-bridge">Quantum-Bridge</a>
+          <a class="gate" style="--w:1;--s:4" href="#qiskit"><span class="tr">Qiskit ile kuantum bilgi</span><span class="en">Quantum information with Qiskit</span></a>
+
+          <a class="gate" style="--w:2;--s:1" href="#deeplearning2"><span class="tr">CNN ve nesne tespiti</span><span class="en">CNNs and object detection</span></a>
+          <a class="gate" style="--w:2;--s:2" href="#deeplearning"><span class="tr">Nesne takibi</span><span class="en">Object tracking</span></a>
+          <a class="gate" style="--w:2;--s:3" href="#pyimagesearch2"><span class="tr">Panorama ve barkod</span><span class="en">Panoramas and barcodes</span></a>
+          <a class="gate" style="--w:2;--s:4" href="#pyimagesearch"><span class="tr">Doküman tarayıcı ve OMR</span><span class="en">Document scanner and OMR</span></a>
+          <a class="gate" style="--w:2;--s:5" href="#opencv-dersleri"><span class="tr">OpenCV dersleri</span><span class="en">OpenCV lessons</span></a>
+          <a class="gate" style="--w:2;--s:6" href="#goruntu-isleme"><span class="tr">Görüntü işleme temelleri</span><span class="en">Image processing basics</span></a>
+
+          <a class="gate" style="--w:3;--s:2" href="#powerco"><span class="tr">Müşteri kaybı analizi</span><span class="en">Customer churn analysis</span></a>
+          <a class="gate" style="--w:3;--s:5" href="#todo"><span class="tr">Görev yöneticisi</span><span class="en">Task manager</span></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUANTUM -->
+    <section id="kuantum" aria-labelledby="h-kuantum">
+      <div class="sec-head"><h2 id="h-kuantum"><span class="tr">Kuantum hesaplama</span><span class="en">Quantum computing</span></h2><span class="ket">kuantum</span></div>
+
+      <article class="feature" id="quantum-bridge">
+        <div>
+          <h3><a href="https://github.com/sumeyyenuresin/quantum-bridge">Quantum-Bridge</a></h3>
+          <p class="tr">Qiskit ve PennyLane arasında devreleri <strong>kayıpsız</strong> çeviren bir Python kütüphanesi. Her dönüşümün sonucu sayısal olarak doğrulanır, birebir çevrilemeyen bir işlem varsa yaklaşık bir sonuç yerine hata verilir. Ek bağımlılık gerektirmeyen sıfır-gürültü ekstrapolasyonu (ZNE) ile hata azaltma da tek satırda yapılır.</p>
+          <p class="en">A Python library that translates circuits between Qiskit and PennyLane <strong>losslessly</strong>. Every translation is checked numerically, and anything that can’t be translated exactly raises an error instead of being approximated. It also does zero-noise extrapolation (ZNE) error mitigation in one line, with no extra dependencies.</p>
+          <p class="status tr">191 test, MIT lisansı. Makalesi <em>Computer Physics Communications</em> dergisine gönderildi.</p>
+          <p class="status en">191 tests, MIT licence. Manuscript submitted to <em>Computer Physics Communications</em>.</p>
+<pre><code>import qbridge as qb
+
+node = qb.to_qnode(qiskit_circuit, observable="ZZI")
+qb.verify(qiskit_circuit)    <span class="c"># EQUIVALENT, max |error| = 1e-16</span>
+qb.zne(bound_circuit, executor)</code></pre>
+          <ul class="links">
+            <li><a href="https://github.com/sumeyyenuresin/quantum-bridge"><span class="tr">Kaynak kod</span><span class="en">Source code</span></a></li>
+            <li><a href="https://doi.org/10.5281/zenodo.23640206"><span class="tr">Preprint</span><span class="en">Preprint</span></a></li>
+            <li><a href="https://doi.org/10.5281/zenodo.23638876"><span class="tr">Yazılım DOI</span><span class="en">Software DOI</span></a></li>
+          </ul>
+        </div>
+        <aside class="bench" aria-labelledby="bench-h">
+          <h4 id="bench-h"><span class="tr">Birebir doğru çevrilen devreler</span><span class="en">Circuits translated exactly</span></h4>
+          <p class="note tr">Resmî PennyLane-Qiskit eklentisiyle karşılaştırma. Qiskit 2.3, PennyLane 0.45.</p>
+          <p class="note en">Compared with the official PennyLane-Qiskit plugin. Qiskit 2.3, PennyLane 0.45.</p>
+          <dl>
+            <dt><span class="tr">Standart kapılar, sayısal (56)</span><span class="en">Standard gates, numeric (56)</span></dt>
+            <dd><span>Quantum-Bridge</span><span class="bar qb"><i style="--v:100%"></i></span><b>56</b></dd>
+            <dd><span><span class="tr">Eklenti</span><span class="en">Plugin</span></span><span class="bar"><i style="--v:76.8%"></i></span><b>43</b></dd>
+            <dt><span class="tr">Standart kapılar, sembolik (25)</span><span class="en">Standard gates, symbolic (25)</span></dt>
+            <dd><span>Quantum-Bridge</span><span class="bar qb"><i style="--v:100%"></i></span><b>25</b></dd>
+            <dd><span><span class="tr">Eklenti</span><span class="en">Plugin</span></span><span class="bar"><i style="--v:80%"></i></span><b>20</b></dd>
+            <dt><span class="tr">Rastgele devreler, 2–7 kübit (300)</span><span class="en">Random circuits, 2–7 qubits (300)</span></dt>
+            <dd><span>Quantum-Bridge</span><span class="bar qb"><i style="--v:100%"></i></span><b>300</b></dd>
+            <dd><span><span class="tr">Eklenti</span><span class="en">Plugin</span></span><span class="bar"><i style="--v:4%"></i></span><b>12</b></dd>
+          </dl>
+        </aside>
+      </article>
+
+      <ul class="projects">
+        <li class="project" id="qiskit">
+          <span class="year">2026</span>
+          <div>
+            <h3><a href="https://github.com/sumeyyenuresin/Qiskit_Giris"><span class="tr">Qiskit ile kuantum bilginin temelleri</span><span class="en">Foundations of quantum information with Qiskit</span></a></h3>
+            <p class="tr">Dört notebook’luk bir seri: kübitler ve Bell durumları; ışınlama, Deutsch-Jozsa ve Grover algoritmaları; yoğunluk matrisleri ve gürültü kanalları; IBM Quantum donanımı ve 3-kübitlik bit-flip hata düzeltme kodu.</p>
+            <p class="en">A four-notebook series: qubits and Bell states; teleportation, Deutsch-Jozsa and Grover; density matrices and noise channels; IBM Quantum hardware and the 3-qubit bit-flip error-correcting code.</p>
+          </div>
+          <span class="tech">Qiskit, IBM Quantum Runtime, Jupyter</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- VISION -->
+    <section id="goru" aria-labelledby="h-goru">
+      <div class="sec-head"><h2 id="h-goru"><span class="tr">Bilgisayarlı görü ve derin öğrenme</span><span class="en">Computer vision and deep learning</span></h2><span class="ket"><span class="tr">görü</span><span class="en">vision</span></span></div>
+      <ul class="projects">
+        <li class="project" id="deeplearning2">
+          <span class="year">2025</span>
+          <div>
+            <h3><a href="https://github.com/sumeyyenuresin/DeepLearning2"><span class="tr">Evrişimsel sinir ağları ve nesne tespiti</span><span class="en">Convolutional networks and object detection</span></a></h3>
+            <p class="tr">Kendi topladığım ekran görüntüleriyle eğittiğim ve T-Rex oyununu kendi başına oynayan bir CNN; kameraya gösterilen rakamı canlı tanıyan bir sınıflandırıcı. R-CNN’i görüntü piramidinden bölge önerisine kadar adım adım kurdum; YOLOv3 ve MobileNet-SSD ile gerçek zamanlı tespit yaptım.</p>
+            <p class="en">A CNN trained on screenshots I collected that plays the T-Rex game on its own, and a classifier that reads digits held up to the camera in real time. I built R-CNN step by step, from image pyramids to region proposals, and ran real-time detection with YOLOv3 and MobileNet-SSD.</p>
+          </div>
+          <span class="tech">TensorFlow, Keras, OpenCV, scikit-learn</span>
+        </li>
+        <li class="project" id="deeplearning">
+          <span class="year">2025</span>
+          <div>
+            <h3><a href="https://github.com/sumeyyenuresin/DeepLearning"><span class="tr">Nesne tespiti ve çoklu nesne takibi</span><span class="en">Object detection and multi-object tracking</span></a></h3>
+            <p class="tr">HOG ile yaya tespiti, watershed, ORB ve SIFT ile özellik eşleme, kendi eğittiğim Haar cascade. Yedi OpenCV takip algoritmasını karşılaştırdım ve MOT17 veri setinde çoklu nesne takibi yaptım.</p>
+            <p class="en">Pedestrian detection with HOG, watershed, ORB and SIFT feature matching, and a Haar cascade I trained myself. I compared seven OpenCV tracking algorithms and tracked multiple objects on the MOT17 dataset.</p>
+          </div>
+          <span class="tech">OpenCV, pandas, seaborn</span>
+        </li>
+        <li class="project" id="pyimagesearch2">
+          <span class="year">2025</span>
+          <div>
+            <h3><a href="https://github.com/sumeyyenuresin/PyimageSearch2"><span class="tr">Klasik görüntü işleme projeleri</span><span class="en">Classical image processing projects</span></a></h3>
+            <p class="tr">Makine öğrenmesi kullanmadan altı proje: panorama birleştirme, içerik duyarlı yeniden boyutlandırma (seam carving), Laplacian varyansıyla bulanıklık tespiti, resimde ve canlı videoda barkod tespiti, yedi-segment ekranlardan rakam okuma. Her birinin anlatımlı bir notebook’u var.</p>
+            <p class="en">Six projects with no machine learning: panorama stitching, content-aware resizing (seam carving), blur detection with the variance of the Laplacian, barcode detection in images and live video, and reading digits from seven-segment displays. Each comes with a walkthrough notebook.</p>
+          </div>
+          <span class="tech">OpenCV, scikit-image, pyzbar, Jupyter</span>
+        </li>
+        <li class="project" id="pyimagesearch">
+          <span class="year">2025</span>
+          <div>
+            <h3><a href="https://github.com/sumeyyenuresin/PyimageSearch"><span class="tr">OpenCV uygulamaları</span><span class="en">OpenCV applications</span></a></h3>
+            <p class="tr">Perspektif dönüşümüyle doküman tarayıcı, optik form okuyucu, yüz tanıma, arka plan çıkarmayla hareket tespiti ve EasyOCR ile metin okuma. Hepsi komut satırından çalışan araçlar.</p>
+            <p class="en">A document scanner using perspective transforms, an optical mark reader, face recognition, motion detection with background subtraction, and text reading with EasyOCR. All of them are command-line tools.</p>
+          </div>
+          <span class="tech">OpenCV, face_recognition, EasyOCR, Tesseract</span>
+        </li>
+        <li class="project" id="opencv-dersleri">
+          <span class="year">2025</span>
+          <div>
+            <h3><a href="https://github.com/sumeyyenuresin/opencvDersleri"><span class="tr">OpenCV dersleri</span><span class="en">OpenCV lessons</span></a></h3>
+            <p class="tr">20 bölümlük çalışma: temel işlemlerden yüz, göz ve gülümseme algılamaya, plaka okumaya ve trafikte araç saymaya kadar.</p>
+            <p class="en">A 20-part course, from the basics to face, eye and smile detection, licence-plate reading and counting cars in traffic.</p>
+          </div>
+          <span class="tech">OpenCV, NumPy, Tesseract</span>
+        </li>
+        <li class="project" id="goruntu-isleme">
+          <span class="year">2025</span>
+          <div>
+            <h3><a href="https://github.com/sumeyyenuresin/PythonGoruntuIsleme"><span class="tr">Python ile görüntü işleme</span><span class="en">Image processing in Python</span></a></h3>
+            <p class="tr">NumPy dizilerinden başlayıp eşikleme, morfolojik işlemler, kenar ve köşe tespiti, watershed ve optical flow ile hareket takibine uzanan altı bölüm.</p>
+            <p class="en">Six parts that start from NumPy arrays and go through thresholding, morphology, edge and corner detection, watershed and optical-flow motion tracking.</p>
+          </div>
+          <span class="tech">OpenCV, NumPy, Matplotlib, SciPy</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- DATA & WEB -->
+    <section id="veri" aria-labelledby="h-veri">
+      <div class="sec-head"><h2 id="h-veri"><span class="tr">Veri bilimi ve web</span><span class="en">Data science and web</span></h2><span class="ket"><span class="tr">veri</span><span class="en">data</span></span></div>
+      <ul class="projects">
+        <li class="project" id="powerco">
+          <span class="year">2026</span>
+          <div>
+            <h3><a href="https://github.com/sumeyyenuresin/powerco-customer-churn-analysis"><span class="tr">PowerCo müşteri kaybı analizi</span><span class="en">PowerCo customer churn analysis</span></a></h3>
+            <p class="tr">BCG X Data Science iş simülasyonu. Bir enerji şirketinde müşteri kaybının fiyat hassasiyetiyle açıklanıp açıklanamayacağını inceledim; keşifsel analiz ve öznitelik mühendisliğinden sonra yaklaşık %90 doğrulukla bir Random Forest modeli kurdum.</p>
+            <p class="en">BCG X Data Science job simulation. I tested whether churn at an energy company is explained by price sensitivity, then built a Random Forest model with about 90% accuracy after exploratory analysis and feature engineering.</p>
+          </div>
+          <span class="tech">pandas, scikit-learn, seaborn, Jupyter</span>
+        </li>
+        <li class="project" id="todo">
+          <span class="year">2025</span>
+          <div>
+            <h3><a href="https://github.com/sumeyyenuresin/Mobil-Web-To-Do"><span class="tr">Görev yönetimi uygulaması</span><span class="en">Task management app</span></a></h3>
+            <p class="tr">Öncelik, etiket ve kategoriye göre düzenleme, filtreleme, hatırlatıcılar ve koyu tema içeren, mobil uyumlu bir web uygulaması.</p>
+            <p class="en">A mobile-friendly web app with priorities, tags and categories, filtering, reminders and a dark theme.</p>
+          </div>
+          <span class="tech">JavaScript, Node.js, Express, SQLite</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- PUBLICATIONS -->
+    <section id="yayinlar" aria-labelledby="h-yayin">
+      <div class="sec-head"><h2 id="h-yayin"><span class="tr">Yayınlar</span><span class="en">Publications</span></h2></div>
+      <ol class="pubs">
+        <li>
+          S. N. Esin. <span class="title">Quantum-Bridge: Verified lossless circuit translation between Qiskit and PennyLane with dependency-free zero-noise extrapolation.</span>
+          <div class="meta">Zenodo, 2026, <a href="https://doi.org/10.5281/zenodo.23640206">doi:10.5281/zenodo.23640206</a>. <span class="tr"><em>Computer Physics Communications</em> dergisine gönderildi</span><span class="en">submitted to <em>Computer Physics Communications</em></span></div>
+        </li>
+        <li>
+          S. N. Esin. <span class="title">Quantum-Bridge v0.1.0</span> <span class="tr">(yazılım)</span><span class="en">(software)</span>.
+          <div class="meta">Zenodo, 2026, <a href="https://doi.org/10.5281/zenodo.23638876">doi:10.5281/zenodo.23638876</a></div>
+        </li>
+      </ol>
+    </section>
+  </main>
+</div>
+
+<footer id="iletisim">
+  <div class="wrap">
+    <h2><span class="tr">İletişim</span><span class="en">Contact</span></h2>
+    <p class="tr">Staj, araştırma ya da birlikte çalışma için bana GitHub üzerinden ulaşabilirsin.</p>
+    <p class="en">For internships, research or collaboration, reach me through GitHub.</p>
+    <ul class="links">
+      <li><a href="https://github.com/sumeyyenuresin">GitHub</a></li>
+      <li><a href="https://orcid.org/0009-0000-6987-9787">ORCID</a></li>
+      <li><a href="https://doi.org/10.5281/zenodo.23638876">Zenodo</a></li>
+    </ul>
+    <small>© 2026 Sümeyye Nur Esin</small>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement, key="site-lang", saved=null;
+  try{saved=localStorage.getItem(key)}catch(e){}
+  var initial=saved||((navigator.language||"tr").toLowerCase().indexOf("tr")===0?"tr":"en");
+  function set(l){root.setAttribute("data-lang",l);root.setAttribute("lang",l);try{localStorage.setItem(key,l)}catch(e){}}
+  set(initial);
+  document.getElementById("lang-toggle").addEventListener("click",function(){set(root.getAttribute("data-lang")==="tr"?"en":"tr")});
+})();
+</script>
+</body>
+</html>
