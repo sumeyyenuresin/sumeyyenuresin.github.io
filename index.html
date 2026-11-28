@@ -61,7 +61,7 @@ a:hover{color:var(--rossa)}
 /* the circuit: an index of every project, grouped by wire */
 .circuit-wrap{margin:3rem 0 1rem}
 .circuit-caption{font-size:.95rem;color:var(--muted);margin:0 0 1rem;max-width:var(--measure)}
-.circuit{--cols:6;display:grid;grid-template-columns:8.5rem repeat(var(--cols),minmax(0,1fr));grid-template-rows:repeat(3,4.75rem);column-gap:1rem;align-items:center;position:relative}
+.circuit{--cols:7;display:grid;grid-template-columns:8.5rem repeat(var(--cols),minmax(0,1fr));grid-template-rows:repeat(3,4.75rem);column-gap:1rem;align-items:center;position:relative}
 .wire{grid-column:1 / -1;grid-row:var(--w);display:flex;align-items:center;height:100%;position:relative;pointer-events:none}
 .wire::after{content:"";position:absolute;left:8.5rem;right:0;top:50%;height:1.5px;background:var(--wire);transform-origin:left center}
 .wire .ket{font-size:1.2rem;color:var(--ink);background:var(--paper);position:relative;z-index:1;padding-right:.5rem}
@@ -192,6 +192,7 @@ footer small{display:block;margin-top:2.5rem;color:#8790AC;font-size:.85rem}
           <a class="gate" style="--w:2;--s:4" href="#pyimagesearch"><span class="tr">Doküman tarayıcı ve OMR</span><span class="en">Document scanner and OMR</span></a>
           <a class="gate" style="--w:2;--s:5" href="#opencv-dersleri"><span class="tr">OpenCV dersleri</span><span class="en">OpenCV lessons</span></a>
           <a class="gate" style="--w:2;--s:6" href="#goruntu-isleme"><span class="tr">Görüntü işleme temelleri</span><span class="en">Image processing basics</span></a>
+          <a class="gate" style="--w:2;--s:7" href="#yolov4"><span class="tr">YOLOv4 ile tespit</span><span class="en">YOLOv4 detection</span></a>
 
           <a class="gate" style="--w:3;--s:2" href="#powerco"><span class="tr">Müşteri kaybı analizi</span><span class="en">Customer churn analysis</span></a>
           <a class="gate" style="--w:3;--s:5" href="#todo"><span class="tr">Görev yöneticisi</span><span class="en">Task manager</span></a>
@@ -264,6 +265,15 @@ qb.zne(bound_circuit, executor)</code></pre>
             <p class="en">A CNN trained on screenshots I collected that plays the T-Rex game on its own, and a classifier that reads digits held up to the camera in real time. I built R-CNN step by step, from image pyramids to region proposals, and ran real-time detection with YOLOv3 and MobileNet-SSD.</p>
           </div>
           <span class="tech">TensorFlow, Keras, OpenCV, scikit-learn</span>
+        </li>
+        <li class="project" id="yolov4">
+          <span class="year">2026</span>
+          <div>
+            <h3><a href="https://github.com/sumeyyenuresin/YOLOv4-Nesne-Tanima"><span class="tr">YOLOv4 ile nesne tanıma</span><span class="en">Object detection with YOLOv4</span></a></h3>
+            <p class="tr">Resim, video ve webcam üzerinde COCO’nun 80 sınıfını tanıyan bir komut satırı aracı. Tam model doğruluk, tiny model hız için; tiny model CPU’da bir kareyi yaklaşık 180 ms’de işliyor.</p>
+            <p class="en">A command-line tool that detects the 80 COCO classes in images, videos and webcam streams. The full model is for accuracy and the tiny model for speed; the tiny model processes a frame in about 180 ms on a CPU.</p>
+          </div>
+          <span class="tech">OpenCV DNN, YOLOv4, NumPy</span>
         </li>
         <li class="project" id="deeplearning">
           <span class="year">2025</span>
