@@ -1,6 +1,6 @@
 # sumeyyenuresin.github.io
 
-[madonnarossa.me](https://madonnarossa.me) adresindeki kişisel portfolyo sitem: kuantum yazılımı, bilgisayarlı görü ve veri bilimi projelerim.
+[sumeyyenuresin.github.io](https://sumeyyenuresin.github.io) adresindeki kişisel portfolyo sitem: kuantum yazılımı, bilgisayarlı görü ve veri bilimi projelerim.
 
 - Tek dosya: `index.html` (HTML + CSS, küçük bir dil değiştirme betiği)
 - Türkçe / English
