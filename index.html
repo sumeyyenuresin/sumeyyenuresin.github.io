@@ -119,6 +119,9 @@ pre .c{color:#9AA2BC}
 .project p{margin:0;max-width:var(--measure)}
 .project .tech{color:var(--muted);font-size:.9rem;padding-top:.25rem;line-height:1.5}
 
+.sec-intro{color:var(--muted);margin:1rem 0 0;max-width:var(--measure)}
+.project code{font-family:var(--code);font-size:.85em}
+
 /* publications */
 .pubs{list-style:none;margin:0;padding:1.5rem 0 0;max-width:46rem}
 .pubs li{margin:0 0 1.5rem;padding-left:1.25rem;border-left:3px solid var(--rossa)}
@@ -159,6 +162,7 @@ footer small{display:block;margin-top:2.5rem;color:#8790AC;font-size:.85rem}
       <a href="#kuantum"><span class="tr">Kuantum</span><span class="en">Quantum</span></a>
       <a href="#goru"><span class="tr">Görü</span><span class="en">Vision</span></a>
       <a href="#veri"><span class="tr">Veri ve web</span><span class="en">Data and web</span></a>
+      <a href="#acik-kaynak"><span class="tr">Açık kaynak</span><span class="en">Open source</span></a>
       <a href="#yayinlar"><span class="tr">Yayınlar</span><span class="en">Publications</span></a>
       <a href="#iletisim"><span class="tr">İletişim</span><span class="en">Contact</span></a>
     </nav>
@@ -330,6 +334,60 @@ qb.zne(bound_circuit, executor)</code></pre>
             <p class="en">A mobile-friendly web app with priorities, tags and categories, filtering, reminders and a dark theme.</p>
           </div>
           <span class="tech">JavaScript, Node.js, Express, SQLite</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- OPEN SOURCE -->
+    <section id="acik-kaynak" aria-labelledby="h-oss">
+      <div class="sec-head"><h2 id="h-oss"><span class="tr">Açık kaynak katkıları</span><span class="en">Open-source contributions</span></h2></div>
+      <p class="sec-intro tr">Başka projelere gönderdiğim ve birleştirilen pull request’ler.</p>
+      <p class="sec-intro en">Pull requests I sent to other projects that were merged.</p>
+      <ul class="projects">
+        <li class="project">
+          <span class="year"><span class="tr">Eyl 2026</span><span class="en">Sep 2026</span></span>
+          <div>
+            <h3><a href="https://github.com/PennyLaneAI/pennylane">PennyLaneAI/pennylane</a></h3>
+            <p class="tr">PennyLane’in <code>default.clifford</code> simülatörünün ölçüm testlerinde kullanılan shot sayısını azalttım.</p>
+            <p class="en">Reduced the number of shots used in the measurement tests of PennyLane’s <code>default.clifford</code> simulator.</p>
+          </div>
+          <span class="tech"><a href="https://github.com/PennyLaneAI/pennylane/pull/10127">Pull request #10127</a></span>
+        </li>
+        <li class="project">
+          <span class="year"><span class="tr">Eyl 2026</span><span class="en">Sep 2026</span></span>
+          <div>
+            <h3><a href="https://github.com/Qiskit/documentation">Qiskit/documentation</a></h3>
+            <p class="tr">Qiskit belgelerindeki sorumluluklar sayfasında hatalı olan Activity Tracker linkini düzelttim.</p>
+            <p class="en">Fixed a broken Activity Tracker link in the responsibilities page of the Qiskit documentation.</p>
+          </div>
+          <span class="tech"><a href="https://github.com/Qiskit/documentation/pull/5618">Pull request #5618</a></span>
+        </li>
+        <li class="project">
+          <span class="year"><span class="tr">Eki 2026</span><span class="en">Oct 2026</span></span>
+          <div>
+            <h3><a href="https://github.com/qclib/qclib">qclib/qclib</a></h3>
+            <p class="tr">Kuantum devre kütüphanesi qclib’in Qiskit 3 ile bozulmaması için Qiskit sürümünü 3’ün altıyla sınırladım.</p>
+            <p class="en">Capped the Qiskit version below 3 so the quantum circuit library qclib doesn’t break with Qiskit 3.</p>
+          </div>
+          <span class="tech"><a href="https://github.com/qclib/qclib/pull/216">Pull request #216</a></span>
+        </li>
+        <li class="project">
+          <span class="year"><span class="tr">Eyl 2026</span><span class="en">Sep 2026</span></span>
+          <div>
+            <h3><a href="https://github.com/clemens-sauer-possel/tvha">clemens-sauer-possel/tvha</a></h3>
+            <p class="tr">Projenin bağımlılıklarını Qiskit SDK v2 ile çalışacak şekilde güncelledim.</p>
+            <p class="en">Updated the project’s dependencies so it works with Qiskit SDK v2.</p>
+          </div>
+          <span class="tech"><a href="https://github.com/clemens-sauer-possel/tvha/pull/2">Pull request #2</a></span>
+        </li>
+        <li class="project">
+          <span class="year"><span class="tr">Kas 2026</span><span class="en">Nov 2026</span></span>
+          <div>
+            <h3><a href="https://github.com/tatopenn-cell/Dense-Evolution-Discovery">tatopenn-cell/Dense-Evolution-Discovery</a></h3>
+            <p class="tr">Projenin panelindeki motor gezgini (engine explorer) hatasını düzelttim.</p>
+            <p class="en">Fixed the engine explorer in the project’s dashboard.</p>
+          </div>
+          <span class="tech"><a href="https://github.com/tatopenn-cell/Dense-Evolution-Discovery/pull/237">Pull request #237</a></span>
         </li>
       </ul>
     </section>
