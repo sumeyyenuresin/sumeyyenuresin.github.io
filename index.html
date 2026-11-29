@@ -122,6 +122,25 @@ pre .c{color:#9AA2BC}
 .sec-intro{color:var(--muted);margin:1rem 0 0;max-width:var(--measure)}
 .project code{font-family:var(--code);font-size:.85em}
 
+.sub-head{font-size:1.05rem;font-weight:560;margin:2rem 0 .5rem}
+.review-list{list-style:none;margin:0;padding:0}
+.review-list li{padding:.6rem 0;border-bottom:1px solid #DDE1EA;display:flex;gap:1rem;flex-wrap:wrap;align-items:baseline}
+.review-list .repo{color:var(--muted);font-size:.92rem}
+.gh-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:3rem;padding-top:1.5rem}
+.figures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem 2rem;margin:0}
+.figures>div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.figures dt{color:var(--muted);font-size:.92rem;line-height:1.35;margin-top:.35rem}
+.figures dd{margin:0;font-size:2.4rem;font-weight:560;line-height:1;font-variant-numeric:lining-nums tabular-nums}
+.langs{list-style:none;margin:0;padding:0}
+.langs li{display:grid;grid-template-columns:9.5rem 1fr 3.4rem;gap:.75rem;align-items:center;font-size:.95rem;margin:.45rem 0}
+.langs .bar{height:.6rem;background:#E4E7EF;border-radius:1px;overflow:hidden}
+.langs .bar i{display:block;height:100%;background:var(--rossa);border-radius:0 2px 2px 0}
+.langs li>span:first-child{white-space:nowrap}
+.langs b{font-weight:500;text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.gh-note{color:var(--muted);font-size:.88rem;margin-top:1.5rem}
+.gh-grid .sub-head{margin-top:0}
+@media (max-width:860px){.gh-grid{grid-template-columns:minmax(0,1fr);gap:2rem}}
+
 /* publications */
 .pubs{list-style:none;margin:0;padding:1.5rem 0 0;max-width:46rem}
 .pubs li{margin:0 0 1.5rem;padding-left:1.25rem;border-left:3px solid var(--rossa)}
@@ -163,6 +182,7 @@ footer small{display:block;margin-top:2.5rem;color:#8790AC;font-size:.85rem}
       <a href="#goru"><span class="tr">Görü</span><span class="en">Vision</span></a>
       <a href="#veri"><span class="tr">Veri ve web</span><span class="en">Data and web</span></a>
       <a href="#acik-kaynak"><span class="tr">Açık kaynak</span><span class="en">Open source</span></a>
+      <a href="#github" id="nav-github" hidden>GitHub</a>
       <a href="#yayinlar"><span class="tr">Yayınlar</span><span class="en">Publications</span></a>
       <a href="#iletisim"><span class="tr">İletişim</span><span class="en">Contact</span></a>
     </nav>
@@ -400,6 +420,28 @@ qb.zne(bound_circuit, executor)</code></pre>
           <span class="tech"><a href="https://github.com/tatopenn-cell/Dense-Evolution-Discovery/pull/237">Pull request #237</a></span>
         </li>
       </ul>
+      <div id="review" hidden>
+        <h3 class="sub-head"><span class="tr">İncelemede</span><span class="en">Under review</span></h3>
+        <ul class="review-list" id="review-list"></ul>
+      </div>
+    </section>
+
+    <!-- GITHUB STATS -->
+    <section id="github" aria-labelledby="h-github" hidden>
+      <div class="sec-head"><h2 id="h-github"><span class="tr">GitHub’da</span><span class="en">On GitHub</span></h2></div>
+      <div class="gh-grid">
+        <dl class="figures">
+          <div><dt><span class="tr">Açık repo</span><span class="en">Public repositories</span></dt><dd id="gh-repos"></dd></div>
+          <div><dt><span class="tr">Başka projelerde birleştirilen PR</span><span class="en">Merged PRs to other projects</span></dt><dd id="gh-prs"></dd></div>
+          <div><dt><span class="tr">İncelemede olan PR</span><span class="en">PRs under review</span></dt><dd id="gh-open"></dd></div>
+          <div><dt><span class="tr">Yıldız</span><span class="en">Stars</span></dt><dd id="gh-stars"></dd></div>
+        </dl>
+        <div>
+          <h3 class="sub-head"><span class="tr">Kullandığım diller (kod oranı)</span><span class="en">Languages (share of code)</span></h3>
+          <ul class="langs" id="gh-langs"></ul>
+        </div>
+      </div>
+      <p class="gh-note"><span class="tr">Veriler her gün GitHub API’sinden kontrol edilir. Son değişiklik:</span><span class="en">Checked daily against the GitHub API. Last change:</span> <time id="gh-date"></time></p>
     </section>
 
     <!-- PUBLICATIONS -->
@@ -442,6 +484,37 @@ qb.zne(bound_circuit, executor)</code></pre>
   function set(l){root.setAttribute("data-lang",l);root.setAttribute("lang",l);try{localStorage.setItem(key,l)}catch(e){}}
   set(initial);
   document.getElementById("lang-toggle").addEventListener("click",function(){set(root.getAttribute("data-lang")==="tr"?"en":"tr")});
+})();
+
+(function(){
+  var lang=function(){return document.documentElement.getAttribute("data-lang")||"tr"};
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+  function fmtDate(iso){try{return new Date(iso).toLocaleDateString(lang()==="tr"?"tr-TR":"en-GB",{day:"numeric",month:"long",year:"numeric"})}catch(e){return iso.slice(0,10)}}
+  fetch("data/github-stats.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw r;return r.json()}).then(function(d){
+    document.getElementById("gh-repos").textContent=d.public_repos;
+    document.getElementById("gh-prs").textContent=d.merged_external_prs.length;
+    document.getElementById("gh-open").textContent=d.open_external_prs.length;
+    document.getElementById("gh-stars").textContent=d.stars;
+    var langs=d.languages.slice(0,5), rest=d.languages.slice(5).reduce(function(a,l){return a+l.share},0);
+    if(rest>0.005) langs.push({name:lang()==="tr"?"Diğer":"Other",share:rest});
+    var ul=document.getElementById("gh-langs");
+    langs.forEach(function(l){
+      var li=el("li"), bar=el("span","bar"), fill=el("i");
+      fill.style.width=Math.max(l.share*100,1)+"%"; bar.appendChild(fill);
+      li.appendChild(el("span",null,l.name)); li.appendChild(bar); li.appendChild(el("b",null,"%"+(l.share*100).toLocaleString(lang()==="tr"?"tr-TR":"en-GB",{minimumFractionDigits:1,maximumFractionDigits:1})));
+      ul.appendChild(li);
+    });
+    var t=document.getElementById("gh-date"); t.dateTime=d.generated_at; t.textContent=fmtDate(d.generated_at);
+    document.getElementById("github").hidden=false; document.getElementById("nav-github").hidden=false;
+    if(d.open_external_prs.length){
+      var rl=document.getElementById("review-list");
+      d.open_external_prs.forEach(function(p){
+        var li=el("li"), a=el("a",null,p.title); a.href=p.url;
+        li.appendChild(a); li.appendChild(el("span","repo",p.repo+" #"+p.number)); rl.appendChild(li);
+      });
+      document.getElementById("review").hidden=false;
+    }
+  }).catch(function(){ /* no stats yet: the section stays hidden */ });
 })();
 </script>
 </body>
