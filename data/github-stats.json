@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T10:29:37+00:00",
+  "generated_at": "2026-11-29T10:58:10+00:00",
   "user": "sumeyyenuresin",
   "public_repos": 25,
   "followers": 5,
@@ -7,31 +7,31 @@
   "languages": [
     {
       "name": "Python",
-      "share": 0.6201
+      "share": 0.6307
     },
     {
       "name": "Jupyter Notebook",
-      "share": 0.3099
+      "share": 0.3013
     },
     {
       "name": "JavaScript",
-      "share": 0.0297
+      "share": 0.0289
     },
     {
       "name": "C++",
-      "share": 0.0189
+      "share": 0.0184
     },
     {
       "name": "CSS",
-      "share": 0.0126
+      "share": 0.0123
     },
     {
       "name": "HTML",
-      "share": 0.0075
+      "share": 0.0073
     },
     {
       "name": "CMake",
-      "share": 0.0009
+      "share": 0.0008
     },
     {
       "name": "Dockerfile",
@@ -100,11 +100,6 @@
   ],
   "recently_updated": [
     {
-      "name": "sumeyyenuresin.github.io",
-      "url": "https://github.com/sumeyyenuresin/sumeyyenuresin.github.io",
-      "pushed_at": "2026-11-29"
-    },
-    {
       "name": "quantum-bridge-api",
       "url": "https://github.com/sumeyyenuresin/quantum-bridge-api",
       "pushed_at": "2026-11-29"
@@ -115,13 +110,18 @@
       "pushed_at": "2026-11-29"
     },
     {
-      "name": "YOLOv4-Nesne-Tanima",
-      "url": "https://github.com/sumeyyenuresin/YOLOv4-Nesne-Tanima",
+      "name": "sumeyyenuresin",
+      "url": "https://github.com/sumeyyenuresin/sumeyyenuresin",
       "pushed_at": "2026-11-29"
     },
     {
-      "name": "qlang",
-      "url": "https://github.com/sumeyyenuresin/qlang",
+      "name": "sumeyyenuresin.github.io",
+      "url": "https://github.com/sumeyyenuresin/sumeyyenuresin.github.io",
+      "pushed_at": "2026-11-29"
+    },
+    {
+      "name": "YOLOv4-Nesne-Tanima",
+      "url": "https://github.com/sumeyyenuresin/YOLOv4-Nesne-Tanima",
       "pushed_at": "2026-11-29"
     }
   ]
