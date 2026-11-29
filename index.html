@@ -129,6 +129,7 @@ pre .c{color:#9AA2BC}
 .gh-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:3rem;padding-top:1.5rem}
 .figures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem 2rem;margin:0}
 .figures>div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.figures>div[hidden]{display:none}
 .figures dt{color:var(--muted);font-size:.92rem;line-height:1.35;margin-top:.35rem}
 .figures dd{margin:0;font-size:2.4rem;font-weight:560;line-height:1;font-variant-numeric:lining-nums tabular-nums}
 .langs{list-style:none;margin:0;padding:0}
@@ -204,6 +205,9 @@ footer small{display:block;margin-top:2.5rem;color:#8790AC;font-size:.85rem}
           <div class="wire" style="--w:3"><span class="ket"><span class="tr">veri</span><span class="en">data</span></span></div>
 
           <a class="gate lead wide" style="--w:1;--s:1" href="#quantum-bridge">Quantum-Bridge</a>
+          <a class="gate" style="--w:1;--s:3" href="#qsim"><span class="tr">C++ simülatör</span><span class="en">C++ simulator</span></a>
+          <a class="gate" style="--w:1;--s:5" href="#qbapi"><span class="tr">Quantum-Bridge API</span><span class="en">Quantum-Bridge API</span></a>
+          <a class="gate" style="--w:1;--s:6" href="#qlang"><span class="tr">qlang derleyicisi</span><span class="en">qlang compiler</span></a>
           <a class="gate" style="--w:1;--s:4" href="#qiskit"><span class="tr">Qiskit ile kuantum bilgi</span><span class="en">Quantum information with Qiskit</span></a>
 
           <a class="gate" style="--w:2;--s:1" href="#deeplearning2"><span class="tr">CNN ve nesne tespiti</span><span class="en">CNNs and object detection</span></a>
@@ -261,6 +265,33 @@ qb.zne(bound_circuit, executor)</code></pre>
       </article>
 
       <ul class="projects">
+        <li class="project" id="qsim">
+          <span class="year">2026</span>
+          <div>
+            <h3><a href="https://github.com/sumeyyenuresin/qsim-cpp"><span class="tr">qsim-cpp: C++ kuantum devre simülatörü</span><span class="en">qsim-cpp: a C++ quantum circuit simulator</span></a></h3>
+            <p class="tr">C++17 ile yazdığım, Python’dan da kullanılabilen bir durum vektörü simülatörü. Kapı çekirdekleri bit işlemleriyle yerinde çalışıyor ve OpenMP ile paralelleşiyor; gürültüyü kuantum yörüngeleriyle simüle ediyor. 22 kübitte NumPy’dan 9 kat hızlı ve 20 rastgele devrede Qiskit ile aynı sonucu veriyor.</p>
+            <p class="en">A state-vector simulator in C++17 with Python bindings. Gate kernels work in place with bit tricks and run in parallel with OpenMP; noise is simulated with quantum trajectories. It is 9× faster than NumPy at 22 qubits and matches Qiskit on 20 random circuits.</p>
+          </div>
+          <span class="tech">C++17, OpenMP, pybind11, CMake</span>
+        </li>
+        <li class="project" id="qbapi">
+          <span class="year">2026</span>
+          <div>
+            <h3><a href="https://github.com/sumeyyenuresin/quantum-bridge-api"><span class="tr">Quantum-Bridge API</span><span class="en">Quantum-Bridge API</span></a></h3>
+            <p class="tr">Quantum-Bridge’i HTTP üzerinden sunan bir servis: OpenQASM devresini doğrulanmış biçimde PennyLane’e çeviriyor, gradyanlı beklenen değer ve sıfır-gürültü ekstrapolasyonu hesaplıyor, her isteği PostgreSQL’e kaydediyor. Docker ile çalışıyor; testleri CI’da hem SQLite hem PostgreSQL üzerinde koşuyor.</p>
+            <p class="en">An HTTP service for Quantum-Bridge: it translates OpenQASM circuits to PennyLane with a correctness check, computes expectation values with gradients and zero-noise extrapolation, and stores every request in PostgreSQL. Runs in Docker; CI tests it on both SQLite and PostgreSQL.</p>
+          </div>
+          <span class="tech">FastAPI, SQLAlchemy, PostgreSQL, Docker</span>
+        </li>
+        <li class="project" id="qlang">
+          <span class="year">2026</span>
+          <div>
+            <h3><a href="https://github.com/sumeyyenuresin/qlang"><span class="tr">qlang: kuantum programlama dili</span><span class="en">qlang: a quantum programming language</span></a></h3>
+            <p class="tr">Döngü, değişken ve parametreli kapı tanımları olan küçük bir dil ve onu OpenQASM 2/3’e çeviren derleyici: elle yazılmış lexer ve özyinelemeli iniş parser’ı, satır ve sütun gösteren hata mesajları, unitary matrisi birebir koruyan bir eşleşme optimizasyonu.</p>
+            <p class="en">A small language with loops, variables and parametrised gate definitions, and a compiler to OpenQASM 2/3: a hand-written lexer and recursive-descent parser, errors that point at the line and column, and a peephole optimizer that preserves the exact unitary.</p>
+          </div>
+          <span class="tech">Python, derleyici tasarımı, OpenQASM</span>
+        </li>
         <li class="project" id="qiskit">
           <span class="year">2026</span>
           <div>
@@ -290,10 +321,10 @@ qb.zne(bound_circuit, executor)</code></pre>
           <span class="year">2026</span>
           <div>
             <h3><a href="https://github.com/sumeyyenuresin/YOLOv4-Nesne-Tanima"><span class="tr">YOLOv4 ile nesne tanıma</span><span class="en">Object detection with YOLOv4</span></a></h3>
-            <p class="tr">Resim, video ve webcam üzerinde COCO’nun 80 sınıfını tanıyan bir komut satırı aracı. Tam model doğruluk, tiny model hız için; tiny model CPU’da bir kareyi yaklaşık 180 ms’de işliyor.</p>
-            <p class="en">A command-line tool that detects the 80 COCO classes in images, videos and webcam streams. The full model is for accuracy and the tiny model for speed; the tiny model processes a frame in about 180 ms on a CPU.</p>
+            <p class="tr">Resim, video ve webcam üzerinde COCO’nun 80 sınıfını tanıyan bir komut satırı aracı. Tam model doğruluk, tiny model hız için; tiny model CPU’da bir kareyi yaklaşık 180 ms’de işliyor. Gradio ile tarayıcıda çalışan bir demosu ve otomatik testleri var.</p>
+            <p class="en">A command-line tool that detects the 80 COCO classes in images, videos and webcam streams. The full model is for accuracy and the tiny model for speed; the tiny model processes a frame in about 180 ms on a CPU. It has a Gradio web demo and automated tests.</p>
           </div>
-          <span class="tech">OpenCV DNN, YOLOv4, NumPy</span>
+          <span class="tech">OpenCV DNN, YOLOv4, Gradio, pytest</span>
         </li>
         <li class="project" id="deeplearning">
           <span class="year">2025</span>
@@ -494,7 +525,7 @@ qb.zne(bound_circuit, executor)</code></pre>
     document.getElementById("gh-repos").textContent=d.public_repos;
     document.getElementById("gh-prs").textContent=d.merged_external_prs.length;
     document.getElementById("gh-open").textContent=d.open_external_prs.length;
-    document.getElementById("gh-stars").textContent=d.stars;
+    document.getElementById("gh-stars").textContent=d.stars; if(!d.stars) document.getElementById("gh-stars").parentNode.hidden=true;
     var langs=d.languages.slice(0,5), rest=d.languages.slice(5).reduce(function(a,l){return a+l.share},0);
     if(rest>0.005) langs.push({name:lang()==="tr"?"Diğer":"Other",share:rest});
     var ul=document.getElementById("gh-langs");
