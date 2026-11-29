@@ -1,0 +1,128 @@
+{
+  "generated_at": "2026-11-29T10:29:37+00:00",
+  "user": "sumeyyenuresin",
+  "public_repos": 25,
+  "followers": 5,
+  "stars": 0,
+  "languages": [
+    {
+      "name": "Python",
+      "share": 0.6201
+    },
+    {
+      "name": "Jupyter Notebook",
+      "share": 0.3099
+    },
+    {
+      "name": "JavaScript",
+      "share": 0.0297
+    },
+    {
+      "name": "C++",
+      "share": 0.0189
+    },
+    {
+      "name": "CSS",
+      "share": 0.0126
+    },
+    {
+      "name": "HTML",
+      "share": 0.0075
+    },
+    {
+      "name": "CMake",
+      "share": 0.0009
+    },
+    {
+      "name": "Dockerfile",
+      "share": 0.0004
+    }
+  ],
+  "merged_external_prs": [
+    {
+      "repo": "tatopenn-cell/Dense-Evolution-Discovery",
+      "number": 237,
+      "title": "Fix dashboard engine explorer",
+      "url": "https://github.com/tatopenn-cell/Dense-Evolution-Discovery/pull/237",
+      "date": "2026-11-05"
+    },
+    {
+      "repo": "qclib/qclib",
+      "number": 216,
+      "title": "Cap Qiskit version to <3 (fixes #214)",
+      "url": "https://github.com/qclib/qclib/pull/216",
+      "date": "2026-10-03"
+    },
+    {
+      "repo": "clemens-sauer-possel/tvha",
+      "number": 2,
+      "title": "fix: update dependencies to support Qiskit SDK v2 (fixes #1)",
+      "url": "https://github.com/clemens-sauer-possel/tvha/pull/2",
+      "date": "2026-09-30"
+    },
+    {
+      "repo": "PennyLaneAI/pennylane",
+      "number": 10127,
+      "title": "Reduce shots in default.clifford measurement tests",
+      "url": "https://github.com/PennyLaneAI/pennylane/pull/10127",
+      "date": "2026-09-11"
+    },
+    {
+      "repo": "Qiskit/documentation",
+      "number": 5618,
+      "title": "Fix incorrect Activity Tracker link in responsibilities doc",
+      "url": "https://github.com/Qiskit/documentation/pull/5618",
+      "date": "2026-09-08"
+    }
+  ],
+  "open_external_prs": [
+    {
+      "repo": "PennyLaneAI/pennylane-qiskit",
+      "number": 736,
+      "title": "Load custom gates from their definition instead of dropping them",
+      "url": "https://github.com/PennyLaneAI/pennylane-qiskit/pull/736",
+      "date": "2026-11-29"
+    },
+    {
+      "repo": "PennyLaneAI/pennylane-qiskit",
+      "number": 734,
+      "title": "Fix control/target swap for instructions loaded as QubitUnitary",
+      "url": "https://github.com/PennyLaneAI/pennylane-qiskit/pull/734",
+      "date": "2026-11-28"
+    },
+    {
+      "repo": "LinkedInLearning/quantum-computing-fundamentals-2833097",
+      "number": 6,
+      "title": "fix: update Qiskit runtime initialization and credential setup (fixes…",
+      "url": "https://github.com/LinkedInLearning/quantum-computing-fundamentals-2833097/pull/6",
+      "date": "2026-09-28"
+    }
+  ],
+  "recently_updated": [
+    {
+      "name": "sumeyyenuresin.github.io",
+      "url": "https://github.com/sumeyyenuresin/sumeyyenuresin.github.io",
+      "pushed_at": "2026-11-29"
+    },
+    {
+      "name": "quantum-bridge-api",
+      "url": "https://github.com/sumeyyenuresin/quantum-bridge-api",
+      "pushed_at": "2026-11-29"
+    },
+    {
+      "name": "qsim-cpp",
+      "url": "https://github.com/sumeyyenuresin/qsim-cpp",
+      "pushed_at": "2026-11-29"
+    },
+    {
+      "name": "YOLOv4-Nesne-Tanima",
+      "url": "https://github.com/sumeyyenuresin/YOLOv4-Nesne-Tanima",
+      "pushed_at": "2026-11-29"
+    },
+    {
+      "name": "qlang",
+      "url": "https://github.com/sumeyyenuresin/qlang",
+      "pushed_at": "2026-11-29"
+    }
+  ]
+}
