@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T10:58:10+00:00",
+  "generated_at": "2026-11-30T15:35:06+00:00",
   "user": "sumeyyenuresin",
   "public_repos": 25,
   "followers": 5,
@@ -7,27 +7,27 @@
   "languages": [
     {
       "name": "Python",
-      "share": 0.6307
+      "share": 0.632
     },
     {
       "name": "Jupyter Notebook",
-      "share": 0.3013
+      "share": 0.3002
     },
     {
       "name": "JavaScript",
-      "share": 0.0289
+      "share": 0.0288
     },
     {
       "name": "C++",
-      "share": 0.0184
+      "share": 0.0183
     },
     {
       "name": "CSS",
-      "share": 0.0123
+      "share": 0.0122
     },
     {
       "name": "HTML",
-      "share": 0.0073
+      "share": 0.0072
     },
     {
       "name": "CMake",
@@ -100,6 +100,11 @@
   ],
   "recently_updated": [
     {
+      "name": "sumeyyenuresin.github.io",
+      "url": "https://github.com/sumeyyenuresin/sumeyyenuresin.github.io",
+      "pushed_at": "2026-11-29"
+    },
+    {
       "name": "quantum-bridge-api",
       "url": "https://github.com/sumeyyenuresin/quantum-bridge-api",
       "pushed_at": "2026-11-29"
@@ -112,11 +117,6 @@
     {
       "name": "sumeyyenuresin",
       "url": "https://github.com/sumeyyenuresin/sumeyyenuresin",
-      "pushed_at": "2026-11-29"
-    },
-    {
-      "name": "sumeyyenuresin.github.io",
-      "url": "https://github.com/sumeyyenuresin/sumeyyenuresin.github.io",
       "pushed_at": "2026-11-29"
     },
     {
