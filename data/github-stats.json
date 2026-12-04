@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-03T03:55:00+00:00",
+  "generated_at": "2026-12-04T05:17:56+00:00",
   "user": "sumeyyenuresin",
-  "public_repos": 25,
+  "public_repos": 26,
   "followers": 6,
   "stars": 0,
   "languages": [
@@ -100,9 +100,14 @@
   ],
   "recently_updated": [
     {
+      "name": "awesome-ucretsiz-teknoloji",
+      "url": "https://github.com/sumeyyenuresin/awesome-ucretsiz-teknoloji",
+      "pushed_at": "2026-12-03"
+    },
+    {
       "name": "sumeyyenuresin.github.io",
       "url": "https://github.com/sumeyyenuresin/sumeyyenuresin.github.io",
-      "pushed_at": "2026-12-01"
+      "pushed_at": "2026-12-03"
     },
     {
       "name": "quantum-bridge-api",
@@ -117,11 +122,6 @@
     {
       "name": "sumeyyenuresin",
       "url": "https://github.com/sumeyyenuresin/sumeyyenuresin",
-      "pushed_at": "2026-11-29"
-    },
-    {
-      "name": "YOLOv4-Nesne-Tanima",
-      "url": "https://github.com/sumeyyenuresin/YOLOv4-Nesne-Tanima",
       "pushed_at": "2026-11-29"
     }
   ]
