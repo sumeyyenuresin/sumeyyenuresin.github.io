@@ -1,41 +1,49 @@
 {
-  "generated_at": "2026-12-09T17:58:15+00:00",
+  "generated_at": "2026-12-10T19:46:37+00:00",
   "user": "sumeyyenuresin",
-  "public_repos": 26,
+  "public_repos": 27,
   "followers": 6,
   "stars": 0,
   "languages": [
     {
       "name": "Python",
-      "share": 0.632
+      "share": 0.6296
     },
     {
       "name": "Jupyter Notebook",
-      "share": 0.3002
+      "share": 0.2694
     },
     {
       "name": "JavaScript",
-      "share": 0.0288
+      "share": 0.0254
+    },
+    {
+      "name": "TeX",
+      "share": 0.0253
     },
     {
       "name": "C++",
-      "share": 0.0183
+      "share": 0.0162
+    },
+    {
+      "name": "BibTeX Style",
+      "share": 0.0158
     },
     {
       "name": "CSS",
-      "share": 0.0122
+      "share": 0.0108
     },
     {
       "name": "HTML",
-      "share": 0.0072
+      "share": 0.0064
     },
     {
       "name": "CMake",
-      "share": 0.0008
+      "share": 0.0007
     },
     {
       "name": "Dockerfile",
-      "share": 0.0004
+      "share": 0.0003
     }
   ],
   "merged_external_prs": [
@@ -100,9 +108,14 @@
   ],
   "recently_updated": [
     {
+      "name": "le-mvpdr",
+      "url": "https://github.com/sumeyyenuresin/le-mvpdr",
+      "pushed_at": "2026-12-10"
+    },
+    {
       "name": "sumeyyenuresin.github.io",
       "url": "https://github.com/sumeyyenuresin/sumeyyenuresin.github.io",
-      "pushed_at": "2026-12-08"
+      "pushed_at": "2026-12-09"
     },
     {
       "name": "awesome-ucretsiz-teknoloji",
@@ -117,11 +130,6 @@
     {
       "name": "qsim-cpp",
       "url": "https://github.com/sumeyyenuresin/qsim-cpp",
-      "pushed_at": "2026-11-29"
-    },
-    {
-      "name": "sumeyyenuresin",
-      "url": "https://github.com/sumeyyenuresin/sumeyyenuresin",
       "pushed_at": "2026-11-29"
     }
   ]
