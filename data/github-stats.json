@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T15:27:11+00:00",
+  "generated_at": "2026-12-21T11:54:29+00:00",
   "user": "sumeyyenuresin",
   "public_repos": 27,
   "followers": 7,
@@ -7,35 +7,35 @@
   "languages": [
     {
       "name": "Python",
-      "share": 0.6296
+      "share": 0.6152
     },
     {
       "name": "Jupyter Notebook",
-      "share": 0.2694
-    },
-    {
-      "name": "JavaScript",
-      "share": 0.0254
+      "share": 0.2616
     },
     {
       "name": "TeX",
-      "share": 0.0253
+      "share": 0.0507
+    },
+    {
+      "name": "JavaScript",
+      "share": 0.0244
     },
     {
       "name": "C++",
-      "share": 0.0162
+      "share": 0.0155
     },
     {
       "name": "BibTeX Style",
-      "share": 0.0158
+      "share": 0.0151
     },
     {
       "name": "CSS",
-      "share": 0.0108
+      "share": 0.0103
     },
     {
       "name": "HTML",
-      "share": 0.0064
+      "share": 0.0061
     },
     {
       "name": "CMake",
@@ -108,14 +108,14 @@
   ],
   "recently_updated": [
     {
+      "name": "le-mvpdr",
+      "url": "https://github.com/sumeyyenuresin/le-mvpdr",
+      "pushed_at": "2026-12-21"
+    },
+    {
       "name": "sumeyyenuresin.github.io",
       "url": "https://github.com/sumeyyenuresin/sumeyyenuresin.github.io",
       "pushed_at": "2026-12-16"
-    },
-    {
-      "name": "le-mvpdr",
-      "url": "https://github.com/sumeyyenuresin/le-mvpdr",
-      "pushed_at": "2026-12-10"
     },
     {
       "name": "awesome-ucretsiz-teknoloji",
